@@ -1,0 +1,171 @@
+﻿<Window x:Class="ST10276263_CyberChatbot_P2.TaskWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Task Assistant"
+        Height="600" Width="550"
+        WindowStartupLocation="CenterOwner"
+        Background="#0A0E1A">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" BorderBrush="#00F0FF" BorderThickness="2" Padding="10,8" Margin="0,0,0,8">
+            <Border.Effect>
+                <DropShadowEffect Color="#00F0FF" BlurRadius="16" ShadowDepth="0" Opacity="0.6"/>
+            </Border.Effect>
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#0A0E27" Offset="0"/>
+                    <GradientStop Color="#0F3460" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <TextBlock Text="Task Assistant"
+                       FontFamily="Chicago, Courier New"
+                       FontSize="14"
+                       FontWeight="Bold"
+                       Foreground="#00F0FF"
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Add task button / form -->
+        <Border Grid.Row="1" Background="#0D1117" BorderBrush="#00F0FF" BorderThickness="2" Padding="10" Margin="0,0,0,8">
+            <Grid>
+                <Button x:Name="ShowAddFormButton"
+                        Content="+ Add New Task"
+                        FontFamily="Chicago, Courier New"
+                        FontSize="13"
+                        FontWeight="Bold"
+                        Foreground="#0A0E1A"
+                        BorderBrush="#00F0FF"
+                        BorderThickness="2"
+                        Cursor="Hand"
+                        Padding="16,6"
+                        HorizontalAlignment="Left"
+                        Click="ShowAddFormButton_Click">
+                    <Button.Effect>
+                        <DropShadowEffect Color="#00F0FF" BlurRadius="10" ShadowDepth="0" Opacity="0.7"/>
+                    </Button.Effect>
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#00F0FF" Offset="0"/>
+                            <GradientStop Color="#0090A0" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+
+                <StackPanel x:Name="AddTaskForm" Visibility="Collapsed">
+                    <TextBlock Text="Title:" FontFamily="Courier New" FontSize="12" Foreground="#00F0FF" Margin="0,0,0,2"/>
+                    <TextBox x:Name="TitleBox"
+                             FontFamily="Courier New"
+                             FontSize="13"
+                             Background="#0A0E1A"
+                             Foreground="#E0FFFF"
+                             BorderBrush="#00F0FF"
+                             BorderThickness="1"
+                             CaretBrush="#00F0FF"
+                             Padding="4"
+                             Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Description:" FontFamily="Courier New" FontSize="12" Foreground="#00F0FF" Margin="0,0,0,2"/>
+                    <TextBox x:Name="DescriptionBox"
+                             FontFamily="Courier New"
+                             FontSize="13"
+                             Background="#0A0E1A"
+                             Foreground="#E0FFFF"
+                             BorderBrush="#00F0FF"
+                             BorderThickness="1"
+                             CaretBrush="#00F0FF"
+                             Padding="4"
+                             Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Reminder Date (optional):" FontFamily="Courier New" FontSize="12" Foreground="#00F0FF" Margin="0,0,0,2"/>
+                    <DatePicker x:Name="ReminderDatePicker"
+                                FontFamily="Courier New"
+                                FontSize="13"
+                                Background="#0A0E1A"
+                                Foreground="#E0FFFF"
+                                BorderBrush="#00F0FF"
+                                BorderThickness="1"
+                                Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Reminder Time (e.g. 14:30, optional):" FontFamily="Courier New" FontSize="12" Foreground="#00F0FF" Margin="0,0,0,2"/>
+                    <TextBox x:Name="ReminderTimeBox"
+                             FontFamily="Courier New"
+                             FontSize="13"
+                             Background="#0A0E1A"
+                             Foreground="#E0FFFF"
+                             BorderBrush="#00F0FF"
+                             BorderThickness="1"
+                             CaretBrush="#00F0FF"
+                             Padding="4"
+                             Margin="0,0,0,8"/>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="SaveTaskButton"
+                                Content="Save Task"
+                                FontFamily="Chicago, Courier New"
+                                FontSize="13"
+                                FontWeight="Bold"
+                                Foreground="#0A0E1A"
+                                BorderBrush="#00F0FF"
+                                BorderThickness="2"
+                                Cursor="Hand"
+                                Padding="16,6"
+                                Margin="0,0,8,0"
+                                Click="SaveTaskButton_Click">
+                            <Button.Effect>
+                                <DropShadowEffect Color="#00F0FF" BlurRadius="10" ShadowDepth="0" Opacity="0.7"/>
+                            </Button.Effect>
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#00F0FF" Offset="0"/>
+                                    <GradientStop Color="#0090A0" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+                        </Button>
+                        <Button x:Name="CancelAddButton"
+                                Content="Cancel"
+                                FontFamily="Chicago, Courier New"
+                                FontSize="13"
+                                FontWeight="Bold"
+                                Foreground="#FF2BD6"
+                                Background="#0A0E1A"
+                                BorderBrush="#FF2BD6"
+                                BorderThickness="2"
+                                Padding="16,6"
+                                Click="CancelAddButton_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Task list -->
+        <Border Grid.Row="2" Background="#0D1117" BorderBrush="#00F0FF" BorderThickness="2">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="TasksListPanel" Margin="10"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Close button -->
+        <Border Grid.Row="3" Margin="0,8,0,0">
+            <Button x:Name="CloseButton"
+                    Content="Close"
+                    FontFamily="Chicago, Courier New"
+                    FontSize="13"
+                    FontWeight="Bold"
+                    Foreground="#FF2BD6"
+                    Background="#0A0E1A"
+                    BorderBrush="#FF2BD6"
+                    BorderThickness="2"
+                    Cursor="Hand"
+                    Padding="20,8"
+                    HorizontalAlignment="Center"
+                    Click="CloseButton_Click"/>
+        </Border>
+    </Grid>
+</Window>
